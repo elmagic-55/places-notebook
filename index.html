@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دفتر الأماكن</title>
+<style>
+:root{--bg:#f6f5f1;--cd:#fff;--tx:#1d2320;--mu:#6b7570;--ac:#0f766e;--on:#fff;--ln:#e4e2dc;--soft:#e3f2ef;--rd:#b42318;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121615;--cd:#1b2120;--tx:#eceeed;--mu:#9aa6a1;--ac:#2dd4bf;--on:#06231f;--ln:#2b3331;--soft:#183230;--rd:#f97066;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121615;--cd:#1b2120;--tx:#eceeed;--mu:#9aa6a1;--ac:#2dd4bf;--on:#06231f;--ln:#2b3331;--soft:#183230;--rd:#f97066;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;min-height:100vh;padding-bottom:90px}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;padding:12px 14px 6px}
+.top{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:20px;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+.lg{background:var(--soft);border:0;border-radius:20px;padding:6px 14px;color:var(--ac);font-weight:600;cursor:pointer}
+#q,.f input,.f textarea{width:100%;padding:11px 14px;border:1px solid var(--ln);border-radius:12px;background:var(--cd);margin-top:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
+.chip{flex:none;border:1px solid var(--ln);background:var(--cd);border-radius:20px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+main{padding:6px 14px}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px 14px;margin:10px 0;cursor:pointer}
+.card b{font-size:17px}.mu{color:var(--mu);font-size:14px}
+.tag{display:inline-block;background:var(--soft);color:var(--ac);border-radius:10px;padding:1px 10px;font-size:13px;margin-top:4px}
+.empty{text-align:center;color:var(--mu);margin-top:60px}
+.fab{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));inset-inline-start:20px;width:56px;height:56px;border-radius:50%;border:0;background:var(--ac);color:var(--on);font-size:30px;box-shadow:0 4px 14px #0004;cursor:pointer}
+.ov{position:fixed;inset:0;background:#0006;z-index:20;display:flex;align-items:flex-end}
+.lo{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;background:var(--soft)}.cd{display:flex;gap:12px;align-items:center}.st{color:#f5a524;letter-spacing:2px}.sp{font-size:32px;cursor:pointer;color:#f5a524;user-select:none;line-height:1}.pick{display:flex;align-items:center;gap:12px;margin-top:8px}
+.ov[hidden]{display:none}
+.sh{background:var(--bg);width:100%;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.f label{display:block;margin-top:10px;font-size:14px;color:var(--mu)}
+.f input,.f textarea{margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.b{flex:1 1 40%;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:11px;background:var(--ac);color:var(--on);font-weight:600;cursor:pointer}
+.b.s{background:var(--soft);color:var(--ac)}.b.d{background:transparent;color:var(--rd);border:1px solid var(--rd)}
+.ln{padding:8px 0;border-bottom:1px solid var(--ln)}
+.cr{display:flex;gap:6px;margin:8px 0}.cr input{margin:0!important}.cr button{width:44px;flex:none}
+select{width:100%;padding:11px;border:1px solid var(--ln);border-radius:12px;background:var(--cd);margin-top:4px;color:var(--tx)}
+</style></head><body>
+<header><div class="top"><h1 id="ti"></h1><span><button class="lg" id="lk">🔒</button> <button class="lg" id="lg"></button></span></div>
+<input id="q"><div class="chips" id="ch"></div></header>
+<main id="ls"></main>
+<button class="fab" id="ad" aria-label="+">+</button>
+<div id="lc" class="ov" style="z-index:50;align-items:center;justify-content:center;background:var(--bg)" hidden><div class="sh" style="max-width:340px;text-align:center;border-radius:20px"><h2 id="lt"></h2><button class="b" id="un" style="width:100%"></button><div class="mu" id="lm" style="margin-top:10px"></div></div></div>
+<div id="ov" class="ov" hidden><div class="sh" id="sh"></div></div>
+<script>
+const L={ar:{t:"دفتر الأماكن",s:"ابحث بالاسم أو العنوان أو النشاط...",all:"الكل",fav:"⭐ المفضلة",none:"لا توجد أماكن بعد. اضغط + لإضافة مكان.",name:"اسم المكان",act:"النشاط (مثال: مطعم سمك)",cat:"التصنيف",addr:"العنوان",near:"بجوار...",ph:"رقم التليفون",wan:"رقم واتساب (لو مختلف)",wsh:"إرسال واتساب",rate:"التقييم",logo:"لوجو / صورة المكان",pick:"اختر صورة",rm:"إزالة",lock:"قفل التطبيق",on:"تفعيل القفل بالبصمة",off:"إيقاف القفل",lon2:"القفل شغّال: التطبيق بيتقفل لما تخرج منه.",loff2:"التطبيق مفتوح بدون قفل.",un:"فتح بالبصمة",lmsg:"التطبيق مقفول",lfail:"فشل التحقق، حاول تاني.",lerr:"البصمة مش متاحة في المتصفح هنا. هتشتغل في تطبيق الأندرويد.",map:"رابط الموقع على الخريطة",hrs:"مواعيد العمل",fb:"صفحة فيسبوك",web:"الموقع الإلكتروني",nt:"ملاحظات",save:"حفظ",del:"حذف",edit:"تعديل",call:"اتصال",mp:"الخريطة",share:"مشاركة",cats:"إدارة التصنيفات",newc:"تصنيف جديد",done:"تم",cpy:"تم نسخ البيانات",wa:"واتساب",close:"إغلاق",sure:"اضغط مرة أخرى للتأكيد",nc:"بدون تصنيف",d:["مطاعم","متاجر","عيادات"],lg:"English"},
+en:{t:"Places Notebook",s:"Search name, address, activity...",all:"All",fav:"⭐ Favorites",none:"No places yet. Tap + to add one.",name:"Place name",act:"Activity (e.g. fish restaurant)",cat:"Category",addr:"Address",near:"Next to...",ph:"Phone",wan:"WhatsApp number (if different)",wsh:"Send via WhatsApp",rate:"Rating",logo:"Logo / place photo",pick:"Choose image",rm:"Remove",lock:"App lock",on:"Enable fingerprint lock",off:"Turn off lock",lon2:"Lock is on: the app locks when you leave it.",loff2:"The app is open, no lock.",un:"Unlock with fingerprint",lmsg:"App is locked",lfail:"Verification failed, try again.",lerr:"Fingerprint isn't available in this browser. It will work in the Android app.",map:"Map link",hrs:"Working hours",fb:"Facebook page",web:"Website",nt:"Notes",save:"Save",del:"Delete",edit:"Edit",call:"Call",mp:"Map",share:"Share",cats:"Manage categories",newc:"New category",done:"Done",cpy:"Details copied",wa:"WhatsApp",close:"Close",sure:"Tap again to confirm",nc:"Uncategorized",d:["Restaurants","Shops","Clinics"],lg:"عربي"}};
+let S={lang:"ar",cats:null,places:[]},cur="all",qs="";
+try{const r=localStorage.getItem("pn1");if(r)S=JSON.parse(r)}catch(e){}
+if(!S.cats)S.cats=L[S.lang].d.map((n,i)=>({id:"c"+i,name:n}));
+const $=id=>document.getElementById(id),T=k=>L[S.lang][k];
+const sv=()=>{try{localStorage.setItem("pn1",JSON.stringify(S))}catch(e){}};
+const E=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const U=u=>/^https?:\/\//i.test(u)?u:"https://"+u;
+const WA=n=>{let d=String(n).replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);else if(d[0]=="0")d="20"+d.slice(1);return d};
+const cn=id=>(S.cats.find(c=>c.id===id)||{}).name||"";
+function lang(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=="ar"?"rtl":"ltr";$("ti").textContent=T("t");document.title=T("t");$("q").placeholder=T("s");$("lg").textContent=T("lg")}
+function chips(){let h=`<button class="chip ${cur=="all"?"on":""}" data-c="all">${T("all")}</button><button class="chip ${cur=="fav"?"on":""}" data-c="fav">${T("fav")}</button>`;
+S.cats.forEach(c=>h+=`<button class="chip ${cur==c.id?"on":""}" data-c="${c.id}">${E(c.name)}</button>`);
+h+=`<button class="chip" data-c="manage">✎</button>`;$("ch").innerHTML=h}
+function list(){const q=qs.trim().toLowerCase();
+const a=S.places.filter(p=>(cur=="all"||(cur=="fav"?p.fav:p.cat==cur))&&(!q||[p.name,p.act,p.addr,p.near,p.notes].join(" ").toLowerCase().includes(q)));
+$("ls").innerHTML=a.length?a.map(p=>`<div class="card cd" data-i="${p.id}">${p.img?`<img class="lo" src="${p.img}">`:""}<div style="flex:1;min-width:0"><b>${p.fav?"⭐ ":""}${E(p.name)}</b>${p.rate?` <span class="st">${"★".repeat(p.rate)}</span>`:""}<div class="mu">${E(p.act)}</div><div class="mu">${E(p.addr)} ${p.near?"· "+E(p.near):""}</div>${cn(p.cat)?`<span class="tag">${E(cn(p.cat))}</span>`:""}</div></div>`).join(""):`<div class="empty">${T("none")}</div>`}
+function render(){lang();chips();list()}
+function open(h){$("sh").innerHTML=h;$("ov").hidden=false}
+function shut(){$("ov").hidden=true}
+function form(id){const p=S.places.find(x=>x.id==id)||{};let rate=p.rate||0,img=p.img||"";
+const f=(k,l,t)=>t?`<label>${T(l)}</label><textarea id="f_${k}" rows="2">${E(p[k])}</textarea>`:`<label>${T(l)}</label><input id="f_${k}" value="${E(p[k])}">`;
+open(`<div class="f">${f("name","name")}<label>${T("rate")}</label><div class="pick" id="rt"></div><label>${T("logo")}</label><div class="pick"><img class="lo" id="pv" ${p.img?`src="${p.img}"`:"hidden"}><label class="b s" style="margin:0;flex:none;padding:9px 14px">${T("pick")}<input type="file" id="fi" accept="image/*" hidden></label><button class="b d" id="rmi" style="flex:none">${T("rm")}</button></div>${f("act","act")}<label>${T("cat")}</label><select id="f_cat"><option value="">${T("nc")}</option>${S.cats.map(c=>`<option value="${c.id}" ${p.cat==c.id||(!p.id&&cur==c.id)?"selected":""}>${E(c.name)}</option>`).join("")}</select>${f("addr","addr")}${f("near","near")}${f("ph","ph")}${f("wa","wan")}${f("map","map")}${f("hrs","hrs",1)}${f("fb","fb")}${f("web","web")}${f("nt","nt",1)}
+<div class="row"><button class="b" id="sv">${T("save")}</button><button class="b s" id="x">${T("close")}</button></div></div>`);
+$("x").onclick=shut;
+const drawR=()=>{$("rt").innerHTML=[1,2,3,4,5].map(n=>`<span class="sp" data-n="${n}">${n<=rate?"★":"☆"}</span>`).join("")};drawR();
+$("rt").onclick=e=>{const n=+e.target.dataset.n;if(n){rate=rate==n?0:n;drawR()}};
+$("rmi").onclick=()=>{img="";$("pv").hidden=true};
+$("fi").onchange=e=>{const fl=e.target.files[0];if(!fl)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,160/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);img=c.toDataURL("image/jpeg",.8);$("pv").src=img;$("pv").hidden=false};im.src=r.result};r.readAsDataURL(fl)};
+$("sv").onclick=()=>{const n=$("f_name").value.trim();if(!n){$("f_name").focus();return}
+const o=p.id?p:{id:"p"+Date.now(),fav:false};if(!p.id)S.places.unshift(o);
+["name","act","cat","addr","near","ph","wa","map","hrs","fb","web","nt"].forEach(k=>o[k]=$("f_"+k).value.trim());o.rate=rate;o.img=img;sv();shut();render()}}
+function txt(p){return [p.name+(p.act?" - "+p.act:""),p.addr&&p.addr+(p.near?" ("+p.near+")":""),p.ph&&"☎ "+p.ph,p.hrs,p.map,p.fb,p.web].filter(Boolean).join("\n")}
+function detail(id){const p=S.places.find(x=>x.id==id);if(!p)return;let armed=0;
+const ln=(l,v)=>v?`<div class="ln"><span class="mu">${T(l)}</span><br>${E(v).replace(/\n/g,"<br>")}</div>`:"";
+open(`${p.img?`<img class="lo" src="${p.img}" style="width:72px;height:72px;margin-bottom:8px">`:""}<h2 style="margin:0">${E(p.name)} <button class="lg" id="fv">${p.fav?"⭐":"☆"}</button></h2><div class="mu">${E(p.act)} ${cn(p.cat)?"· "+E(cn(p.cat)):""}</div>
+${p.rate?`<div class="st" style="font-size:22px">${"★".repeat(p.rate)}${"☆".repeat(5-p.rate)}</div>`:""}<div class="row">${p.ph?`<a class="b" href="tel:${E(p.ph)}">📞 ${T("call")}</a>`:""}${p.wa?`<a class="b" style="background:#1f9d4c;color:#fff" target="_blank" rel="noopener" data-s="whatsapp://send?phone=${WA(p.wa)}" href="https://wa.me/${WA(p.wa)}">💬 ${T("wa")}</a>`:""}${p.map?`<a class="b" target="_blank" rel="noopener" href="${E(U(p.map))}">📍 ${T("mp")}</a>`:""}${p.fb?`<a class="b s" target="_blank" rel="noopener" data-s="fb://facewebmodal/f?href=${encodeURIComponent(U(p.fb))}" href="${E(U(p.fb))}">Facebook</a>`:""}${p.web?`<a class="b s" target="_blank" rel="noopener" href="${E(U(p.web))}">🌐 Web</a>`:""}<button class="b s" id="sh2">↗ ${T("share")}</button><a class="b s" target="_blank" rel="noopener" data-s="whatsapp://send?text=${encodeURIComponent(txt(p))}" href="https://wa.me/?text=${encodeURIComponent(txt(p))}">${T("wsh")}</a></div>
+${ln("addr",p.addr)}${ln("near",p.near)}${ln("ph",p.ph)}${ln("wan",p.wa)}${ln("hrs",p.hrs)}${ln("nt",p.nt)}
+<div class="row"><button class="b s" id="ed">${T("edit")}</button><button class="b d" id="dl">${T("del")}</button></div><div class="row"><button class="b s" id="x">${T("close")}</button></div>`);
+$("x").onclick=shut;$("ed").onclick=()=>form(id);
+$("fv").onclick=()=>{p.fav=!p.fav;sv();detail(id);list()};
+$("dl").onclick=()=>{if(!armed){armed=1;$("dl").textContent=T("sure");return}S.places=S.places.filter(x=>x.id!=id);sv();shut();render()};
+$("sh2").onclick=async()=>{try{if(navigator.share){await navigator.share({title:p.name,text:txt(p)});return}}catch(e){if(e.name=="AbortError")return}
+try{await navigator.clipboard.writeText(txt(p));$("sh2").textContent=T("cpy")}catch(e){$("sh2").textContent="↓"}}}
+function manage(){const h=()=>S.cats.map(c=>`<div class="cr"><input data-r="${c.id}" value="${E(c.name)}"><button class="b d" data-d="${c.id}">✕</button></div>`).join("");
+open(`<h3 style="margin:0">${T("cats")}</h3><div id="cl">${h()}</div><div class="cr"><input id="nc" placeholder="${T("newc")}"><button class="b" id="na">+</button></div><div class="row"><button class="b" id="x">${T("done")}</button></div>`);
+$("x").onclick=()=>{const v=$("nc").value.trim();if(v){S.cats.push({id:"c"+Date.now(),name:v});sv()}shut();render()};
+$("nc").onkeydown=e=>{if(e.key=="Enter")$("na").click()};
+$("na").onclick=()=>{const v=$("nc").value.trim();if(!v)return;S.cats.push({id:"c"+Date.now(),name:v});sv();manage()};
+$("cl").onclick=e=>{const d=e.target.dataset.d;if(d){S.cats=S.cats.filter(c=>c.id!=d);S.places.forEach(p=>{if(p.cat==d)p.cat=""});if(cur==d)cur="all";sv();manage()}};
+$("cl").oninput=e=>{const r=e.target.dataset.r,c=S.cats.find(c=>c.id==r);if(c){c.name=e.target.value;sv()}}}
+$("ch").onclick=e=>{const c=e.target.dataset.c;if(!c)return;if(c=="manage")manage();else{cur=c;render()}};
+$("ls").onclick=e=>{const c=e.target.closest(".card");if(c)detail(c.dataset.i)};
+$("ad").onclick=()=>form();
+$("q").oninput=e=>{qs=e.target.value;list()};
+$("lg").onclick=()=>{S.lang=S.lang=="ar"?"en":"ar";sv();render()};
+$("ov").onclick=e=>{if(e.target.id=="ov"){shut();render()}};
+function go(s,w){let o=false;const f=()=>{if(document.hidden)o=true};document.addEventListener("visibilitychange",f);try{location.href=s}catch(e){}setTimeout(()=>{document.removeEventListener("visibilitychange",f);if(!o)window.open(w,"_blank","noopener")},1500)}
+$("sh").addEventListener("click",e=>{const a=e.target.closest("a[data-s]");if(a){e.preventDefault();go(a.dataset.s,a.href)}});
+const NA=()=>window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.BiometricAuth;
+const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b)));
+const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function verify(){const n=NA();if(n){await n.authenticate({reason:T("lmsg"),cancelTitle:T("close"),allowDeviceCredential:true});return true}
+if(!(window.PublicKeyCredential&&S.cred))throw 0;
+await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:ub(S.cred)}],userVerification:"required",timeout:60000}});return true}
+async function enroll(){const n=NA();if(n){await verify();S.cred="native";return}
+const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"Places"},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:"user",displayName:"user"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}});S.cred=b64(c.rawId)}
+function lockUI(){if(!S.lock)return;$("lc").hidden=false;$("lt").textContent=T("lmsg");$("un").textContent="🔓 "+T("un");$("lm").textContent=""}
+async function unlock(){try{await verify();$("lc").hidden=true}catch(e){$("lm").textContent=T("lfail")}}
+$("un").onclick=unlock;
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&S.lock)lockUI()});
+function lockSet(){open(`<h3 style="margin:0">${T("lock")}</h3><div class="mu" style="margin-top:8px">${S.lock?T("lon2"):T("loff2")}</div><div class="row"><button class="b" id="l1">${S.lock?T("off"):T("on")}</button><button class="b s" id="x">${T("close")}</button></div><div class="mu" id="lm2" style="margin-top:10px"></div>`);
+$("x").onclick=shut;
+$("l1").onclick=async()=>{if(S.lock){try{await verify()}catch(e){$("lm2").textContent=T("lfail");return}S.lock=false;S.cred="";sv();lockSet();return}
+try{await enroll();S.lock=true;sv();lockSet()}catch(e){$("lm2").textContent=T("lerr")}}}
+$("lk").onclick=lockSet;
+render();lockUI();if(S.lock&&NA())unlock();
+</script></body></html>
