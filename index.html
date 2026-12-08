@@ -26,6 +26,8 @@ main{padding:6px 14px}
 .ov{position:fixed;inset:0;background:#0006;z-index:20;display:flex;align-items:flex-end}
 .lo{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:none;background:var(--soft)}.cd{display:flex;gap:12px;align-items:center}.st{color:#f5a524;letter-spacing:2px}.sp{font-size:32px;cursor:pointer;color:#f5a524;user-select:none;line-height:1}.pick{display:flex;align-items:center;gap:12px;margin-top:8px}
 .ov[hidden]{display:none}
+.dw{background:var(--bg);width:78%;max-width:320px;height:100%;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 18px;overflow:auto;box-shadow:0 0 20px #0005}
+.mi{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--ln);padding:15px 4px;text-align:start;font-size:16px;cursor:pointer;color:var(--tx)}
 .sh{background:var(--bg);width:100%;max-height:92%;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px))}
 .f label{display:block;margin-top:10px;font-size:14px;color:var(--mu)}
 .f input,.f textarea{margin-top:4px}
@@ -36,16 +38,18 @@ main{padding:6px 14px}
 .cr{display:flex;gap:6px;margin:8px 0}.cr input{margin:0!important}.cr button{width:44px;flex:none}
 select{width:100%;padding:11px;border:1px solid var(--ln);border-radius:12px;background:var(--cd);margin-top:4px;color:var(--tx)}
 </style></head><body>
-<header><div class="top"><h1 id="ti"></h1><span><button class="lg" id="lk">🔒</button> <button class="lg" id="lg"></button></span></div>
-<input id="q"><div class="chips" id="ch"></div></header>
+<header><div class="top" style="justify-content:flex-start;gap:12px"><button class="lg" id="mn" aria-label="menu">☰</button><h1 id="ti"></h1></div>
+<div style="display:flex;gap:8px;align-items:flex-end"><input id="q" style="flex:1;min-width:0"><button class="chip" id="sr" style="flex:none;padding:10px 12px"></button></div><div class="chips" id="ch"></div></header>
 <main id="ls"></main>
 <button class="fab" id="ad" aria-label="+">+</button>
-<div id="lc" class="ov" style="z-index:50;align-items:center;justify-content:center;background:var(--bg)" hidden><div class="sh" style="max-width:340px;text-align:center;border-radius:20px"><h2 id="lt"></h2><button class="b" id="un" style="width:100%"></button><div class="mu" id="lm" style="margin-top:10px"></div></div></div>
+<div id="lc" class="ov" style="z-index:50;align-items:center;justify-content:center;background:var(--bg)" hidden><div class="sh" id="lcs" style="max-width:340px;text-align:center;border-radius:20px"></div></div>
+<div id="dr" class="ov" hidden style="z-index:30;align-items:stretch;justify-content:flex-start"><div class="dw" id="dw"></div></div>
 <div id="ov" class="ov" hidden><div class="sh" id="sh"></div></div>
 <script>
-const L={ar:{t:"دفتر الأماكن",s:"ابحث بالاسم أو العنوان أو النشاط...",all:"الكل",fav:"⭐ المفضلة",none:"لا توجد أماكن بعد. اضغط + لإضافة مكان.",name:"اسم المكان",act:"النشاط (مثال: مطعم سمك)",cat:"التصنيف",addr:"العنوان",near:"بجوار...",ph:"رقم التليفون",wan:"رقم واتساب (لو مختلف)",wsh:"إرسال واتساب",rate:"التقييم",logo:"لوجو / صورة المكان",pick:"اختر صورة",rm:"إزالة",lock:"قفل التطبيق",on:"تفعيل القفل بالبصمة",off:"إيقاف القفل",lon2:"القفل شغّال: التطبيق بيتقفل لما تخرج منه.",loff2:"التطبيق مفتوح بدون قفل.",un:"فتح بالبصمة",lmsg:"التطبيق مقفول",lfail:"فشل التحقق، حاول تاني.",lerr:"البصمة مش متاحة في المتصفح هنا. هتشتغل في تطبيق الأندرويد.",map:"رابط الموقع على الخريطة",hrs:"مواعيد العمل",fb:"صفحة فيسبوك",web:"الموقع الإلكتروني",nt:"ملاحظات",save:"حفظ",del:"حذف",edit:"تعديل",call:"اتصال",mp:"الخريطة",share:"مشاركة",cats:"إدارة التصنيفات",newc:"تصنيف جديد",done:"تم",cpy:"تم نسخ البيانات",wa:"واتساب",close:"إغلاق",sure:"اضغط مرة أخرى للتأكيد",nc:"بدون تصنيف",d:["مطاعم","متاجر","عيادات"],lg:"English"},
-en:{t:"Places Notebook",s:"Search name, address, activity...",all:"All",fav:"⭐ Favorites",none:"No places yet. Tap + to add one.",name:"Place name",act:"Activity (e.g. fish restaurant)",cat:"Category",addr:"Address",near:"Next to...",ph:"Phone",wan:"WhatsApp number (if different)",wsh:"Send via WhatsApp",rate:"Rating",logo:"Logo / place photo",pick:"Choose image",rm:"Remove",lock:"App lock",on:"Enable fingerprint lock",off:"Turn off lock",lon2:"Lock is on: the app locks when you leave it.",loff2:"The app is open, no lock.",un:"Unlock with fingerprint",lmsg:"App is locked",lfail:"Verification failed, try again.",lerr:"Fingerprint isn't available in this browser. It will work in the Android app.",map:"Map link",hrs:"Working hours",fb:"Facebook page",web:"Website",nt:"Notes",save:"Save",del:"Delete",edit:"Edit",call:"Call",mp:"Map",share:"Share",cats:"Manage categories",newc:"New category",done:"Done",cpy:"Details copied",wa:"WhatsApp",close:"Close",sure:"Tap again to confirm",nc:"Uncategorized",d:["Restaurants","Shops","Clinics"],lg:"عربي"}};
-let S={lang:"ar",cats:null,places:[]},cur="all",qs="";
+const L={ar:{t:"دفتر الأماكن",s:"ابحث بالاسم أو العنوان أو النشاط...",all:"الكل",fav:"⭐ المفضلة",none:"لا توجد أماكن بعد. اضغط + لإضافة مكان.",name:"اسم المكان",act:"النشاط (مثال: مطعم سمك)",cat:"التصنيف",addr:"العنوان",near:"بجوار...",ph:"رقم التليفون",wan:"رقم واتساب (لو مختلف)",wsh:"إرسال واتساب",rate:"التقييم",logo:"لوجو / صورة المكان",pick:"اختر صورة",rm:"إزالة",lock:"قفل التطبيق",on:"تفعيل القفل بالبصمة",off:"إيقاف القفل",lon2:"القفل شغّال: التطبيق بيتقفل لما تخرج منه.",loff2:"التطبيق مفتوح بدون قفل.",un:"فتح بالبصمة",lmsg:"التطبيق مقفول",lfail:"فشل التحقق، حاول تاني.",lerr:"البصمة مش متاحة في المتصفح هنا. هتشتغل في تطبيق الأندرويد.",lngl:"اللغة",bk:"نسخ احتياطي",rs:"استعادة النسخة الاحتياطية",ab:"حول التطبيق",srt:"⭐ الأعلى تقييمًا",bkok:"تم حفظ النسخة الاحتياطية في:",bkfail:"تعذّر حفظ النسخة الاحتياطية.",rsn:"الاستعادة بتستبدل الأماكن الحالية بالموجودة في ملف النسخة.",pickf:"اختر ملف النسخة",rsok:"تمت الاستعادة",rsbad:"الملف ده مش نسخة صالحة.",abt:"معلومات التطبيق هتتضاف هنا.",un2:"فتح",pbad:"الرقم السري غلط.",pinl:"الرقم السري (PIN)",pin1:"PIN من 4 إلى 6 أرقام",pin2:"أعد كتابة PIN",pchg:"تغيير PIN",pset:"تعيين PIN",prm:"إزالة PIN",pfmt:"اكتب من 4 إلى 6 أرقام.",pmis:"الرقمان مش متطابقين.",pok:"تم حفظ PIN.",prd:"تمت إزالة PIN.",bio:"البصمة",map:"رابط الموقع على الخريطة",hrs:"مواعيد العمل",fb:"صفحة فيسبوك",web:"الموقع الإلكتروني",nt:"ملاحظات",save:"حفظ",del:"حذف",edit:"تعديل",call:"اتصال",mp:"الخريطة",share:"مشاركة",cats:"إدارة التصنيفات",newc:"تصنيف جديد",done:"تم",cpy:"تم نسخ البيانات",wa:"واتساب",close:"إغلاق",sure:"اضغط مرة أخرى للتأكيد",nc:"بدون تصنيف",d:["مطاعم","متاجر","عيادات"],lg:"English"},
+en:{t:"Places Notebook",s:"Search name, address, activity...",all:"All",fav:"⭐ Favorites",none:"No places yet. Tap + to add one.",name:"Place name",act:"Activity (e.g. fish restaurant)",cat:"Category",addr:"Address",near:"Next to...",ph:"Phone",wan:"WhatsApp number (if different)",wsh:"Send via WhatsApp",rate:"Rating",logo:"Logo / place photo",pick:"Choose image",rm:"Remove",lock:"App lock",on:"Enable fingerprint lock",off:"Turn off lock",lon2:"Lock is on: the app locks when you leave it.",loff2:"The app is open, no lock.",un:"Unlock with fingerprint",lmsg:"App is locked",lfail:"Verification failed, try again.",lerr:"Fingerprint isn't available in this browser. It will work in the Android app.",lngl:"Language",bk:"Backup",rs:"Restore backup",ab:"About",srt:"⭐ Top rated",bkok:"Backup saved to:",bkfail:"Couldn't save the backup.",rsn:"Restoring replaces your current places with the ones in the file.",pickf:"Choose backup file",rsok:"Restored",rsbad:"That file isn't a valid backup.",abt:"App info will be added here.",un2:"Unlock",pbad:"Wrong PIN.",pinl:"PIN",pin1:"4 to 6 digit PIN",pin2:"Repeat PIN",pchg:"Change PIN",pset:"Set PIN",prm:"Remove PIN",pfmt:"Enter 4 to 6 digits.",pmis:"The PINs don't match.",pok:"PIN saved.",prd:"PIN removed.",bio:"Fingerprint",map:"Map link",hrs:"Working hours",fb:"Facebook page",web:"Website",nt:"Notes",save:"Save",del:"Delete",edit:"Edit",call:"Call",mp:"Map",share:"Share",cats:"Manage categories",newc:"New category",done:"Done",cpy:"Details copied",wa:"WhatsApp",close:"Close",sure:"Tap again to confirm",nc:"Uncategorized",d:["Restaurants","Shops","Clinics"],lg:"عربي"}};
+const ABOUT={ar:"",en:""};
+let S={lang:"ar",cats:null,places:[]},cur="all",qs="",sortR=false;
 try{const r=localStorage.getItem("pn1");if(r)S=JSON.parse(r)}catch(e){}
 if(!S.cats)S.cats=L[S.lang].d.map((n,i)=>({id:"c"+i,name:n}));
 const $=id=>document.getElementById(id),T=k=>L[S.lang][k];
@@ -54,12 +58,13 @@ const E=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;
 const U=u=>/^https?:\/\//i.test(u)?u:"https://"+u;
 const WA=n=>{let d=String(n).replace(/\D/g,"");if(d.startsWith("00"))d=d.slice(2);else if(d[0]=="0")d="20"+d.slice(1);return d};
 const cn=id=>(S.cats.find(c=>c.id===id)||{}).name||"";
-function lang(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=="ar"?"rtl":"ltr";$("ti").textContent=T("t");document.title=T("t");$("q").placeholder=T("s");$("lg").textContent=T("lg")}
+function lang(){document.documentElement.lang=S.lang;document.documentElement.dir=S.lang=="ar"?"rtl":"ltr";$("ti").textContent=T("t");document.title=T("t");$("q").placeholder=T("s");$("sr").textContent=T("srt");$("sr").classList.toggle("on",sortR)}
 function chips(){let h=`<button class="chip ${cur=="all"?"on":""}" data-c="all">${T("all")}</button><button class="chip ${cur=="fav"?"on":""}" data-c="fav">${T("fav")}</button>`;
 S.cats.forEach(c=>h+=`<button class="chip ${cur==c.id?"on":""}" data-c="${c.id}">${E(c.name)}</button>`);
 h+=`<button class="chip" data-c="manage">✎</button>`;$("ch").innerHTML=h}
 function list(){const q=qs.trim().toLowerCase();
 const a=S.places.filter(p=>(cur=="all"||(cur=="fav"?p.fav:p.cat==cur))&&(!q||[p.name,p.act,p.addr,p.near,p.notes].join(" ").toLowerCase().includes(q)));
+if(sortR)a.sort((x,y)=>(y.rate||0)-(x.rate||0));
 $("ls").innerHTML=a.length?a.map(p=>`<div class="card cd" data-i="${p.id}">${p.img?`<img class="lo" src="${p.img}">`:""}<div style="flex:1;min-width:0"><b>${p.fav?"⭐ ":""}${E(p.name)}</b>${p.rate?` <span class="st">${"★".repeat(p.rate)}</span>`:""}<div class="mu">${E(p.act)}</div><div class="mu">${E(p.addr)} ${p.near?"· "+E(p.near):""}</div>${cn(p.cat)?`<span class="tag">${E(cn(p.cat))}</span>`:""}</div></div>`).join(""):`<div class="empty">${T("none")}</div>`}
 function render(){lang();chips();list()}
 function open(h){$("sh").innerHTML=h;$("ov").hidden=false}
@@ -99,7 +104,7 @@ $("ch").onclick=e=>{const c=e.target.dataset.c;if(!c)return;if(c=="manage")manag
 $("ls").onclick=e=>{const c=e.target.closest(".card");if(c)detail(c.dataset.i)};
 $("ad").onclick=()=>form();
 $("q").oninput=e=>{qs=e.target.value;list()};
-$("lg").onclick=()=>{S.lang=S.lang=="ar"?"en":"ar";sv();render()};
+$("sr").onclick=()=>{sortR=!sortR;render()};
 $("ov").onclick=e=>{if(e.target.id=="ov"){shut();render()}};
 function go(s,w){let o=false;const f=()=>{if(document.hidden)o=true};document.addEventListener("visibilitychange",f);try{location.href=s}catch(e){}setTimeout(()=>{document.removeEventListener("visibilitychange",f);if(!o)window.open(w,"_blank","noopener")},1500)}
 $("sh").addEventListener("click",e=>{const a=e.target.closest("a[data-s]");if(a){e.preventDefault();go(a.dataset.s,a.href)}});
@@ -111,14 +116,41 @@ if(!(window.PublicKeyCredential&&S.cred))throw 0;
 await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{type:"public-key",id:ub(S.cred)}],userVerification:"required",timeout:60000}});return true}
 async function enroll(){const n=NA();if(n){await verify();S.cred="native";return}
 const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"Places"},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:"user",displayName:"user"},pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},timeout:60000}});S.cred=b64(c.rawId)}
-function lockUI(){if(!S.lock)return;$("lc").hidden=false;$("lt").textContent=T("lmsg");$("un").textContent="🔓 "+T("un");$("lm").textContent=""}
-async function unlock(){try{await verify();$("lc").hidden=true}catch(e){$("lm").textContent=T("lfail")}}
-$("un").onclick=unlock;
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&S.lock)lockUI()});
-function lockSet(){open(`<h3 style="margin:0">${T("lock")}</h3><div class="mu" style="margin-top:8px">${S.lock?T("lon2"):T("loff2")}</div><div class="row"><button class="b" id="l1">${S.lock?T("off"):T("on")}</button><button class="b s" id="x">${T("close")}</button></div><div class="mu" id="lm2" style="margin-top:10px"></div>`);
+const LK=()=>!!(S.pin||S.bio);
+const pad=n=>String(n).padStart(2,"0");
+async function hp(p,s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s+":"+p));return b64(b)}
+function lockUI(){if(!LK())return;let h=`<h2 style="margin:0 0 12px">${T("lmsg")}</h2>`;
+if(S.pin)h+=`<input id="pi" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="PIN" style="text-align:center;font-size:24px;letter-spacing:8px;width:100%;padding:12px;border:1px solid var(--ln);border-radius:12px;background:var(--cd)"><button class="b" id="pg" style="width:100%;margin-top:10px">${T("un2")}</button>`;
+if(S.bio)h+=`<button class="b s" id="un" style="width:100%;margin-top:10px">🔓 ${T("un")}</button>`;
+$("lcs").innerHTML=h+`<div class="mu" id="lm" style="margin-top:10px"></div>`;$("lc").hidden=false;
+if(S.pin){$("pg").onclick=pinGo;$("pi").onkeydown=e=>{if(e.key=="Enter")pinGo()}}
+if(S.bio)$("un").onclick=bioGo}
+async function pinGo(){const v=$("pi").value;try{if(S.pin&&await hp(v,S.pin.s)==S.pin.h){$("lc").hidden=true;return}}catch(e){}$("lm").textContent=T("pbad");$("pi").value=""}
+async function bioGo(){try{await verify();$("lc").hidden=true}catch(e){$("lm").textContent=T("lfail")}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&LK())lockUI()});
+function lockSet(msg){const pin=!!S.pin,bio=!!S.bio;
+open(`<h3 style="margin:0">${T("lock")}</h3><div class="mu" style="margin-top:6px">${pin||bio?T("lon2"):T("loff2")}</div><div class="f"><label>${T("pinl")} ${pin?"✅":""}</label><input id="p1" type="password" inputmode="numeric" maxlength="6" placeholder="${T("pin1")}"><input id="p2" type="password" inputmode="numeric" maxlength="6" placeholder="${T("pin2")}"></div><div class="row"><button class="b" id="ps">${pin?T("pchg"):T("pset")}</button>${pin?`<button class="b d" id="pr">${T("prm")}</button>`:""}</div><div class="f"><label>${T("bio")} ${bio?"✅":""}</label></div><div class="row"><button class="b ${bio?"d":"s"}" id="bt">${bio?T("off"):T("on")}</button><button class="b s" id="x">${T("close")}</button></div><div class="mu" id="lm2" style="margin-top:10px">${msg||""}</div>`);
 $("x").onclick=shut;
-$("l1").onclick=async()=>{if(S.lock){try{await verify()}catch(e){$("lm2").textContent=T("lfail");return}S.lock=false;S.cred="";sv();lockSet();return}
-try{await enroll();S.lock=true;sv();lockSet()}catch(e){$("lm2").textContent=T("lerr")}}}
-$("lk").onclick=lockSet;
-render();lockUI();if(S.lock&&NA())unlock();
+$("ps").onclick=async()=>{const a=$("p1").value,b=$("p2").value;if(!/^\d{4,6}$/.test(a))return lockSet(T("pfmt"));if(a!=b)return lockSet(T("pmis"));const s=b64(crypto.getRandomValues(new Uint8Array(8)));try{S.pin={s:s,h:await hp(a,s)};sv();lockSet(T("pok"))}catch(e){lockSet(T("pfmt"))}};
+if(pin)$("pr").onclick=()=>{S.pin=null;sv();lockSet(T("prd"))};
+$("bt").onclick=async()=>{if(S.bio){S.bio=false;S.cred="";sv();lockSet();return}try{await enroll();S.bio=true;sv();lockSet()}catch(e){lockSet(T("lerr"))}}}
+function info(t,m){open(`<h3 style="margin:0">${E(t)}</h3><div style="margin-top:10px;white-space:pre-line">${E(m)}</div><div class="row"><button class="b" id="x">${T("close")}</button></div>`);$("x").onclick=shut}
+async function backup(){const d=new Date(),name="places-backup-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+".json";
+const data=JSON.stringify({app:"places-notebook",v:1,cats:S.cats,places:S.places,lang:S.lang});
+const FS=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Filesystem;let msg;
+if(FS){try{try{await FS.requestPermissions()}catch(e){}
+await FS.writeFile({path:"PlacesNotebook/"+name,data:data,directory:"DOCUMENTS",encoding:"utf8",recursive:true});msg=T("bkok")+"\nDocuments/PlacesNotebook/"+name}catch(e){msg=T("bkfail")}}
+else{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();a.remove();msg=T("bkok")+"\n"+name}catch(e){msg=T("bkfail")}}
+info(T("bk"),msg)}
+function restoreUI(){open(`<h3 style="margin:0">${T("rs")}</h3><div class="mu" style="margin-top:8px">${T("rsn")}</div><div class="row"><label class="b" style="cursor:pointer">${T("pickf")}<input type="file" id="rf" accept=".json,application/json" hidden></label><button class="b s" id="x">${T("close")}</button></div><div class="mu" id="rm" style="margin-top:10px"></div>`);
+$("x").onclick=shut;
+$("rf").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.places)||!Array.isArray(d.cats))throw 0;
+S.cats=d.cats.filter(c=>c&&c.id&&typeof c.name=="string");S.places=d.places.filter(p=>p&&p.id&&p.name);sv();render();info(T("rs"),T("rsok")+" ("+S.places.length+")")}catch(x){$("rm").textContent=T("rsbad")}};r.readAsText(f)}}
+function about(){info(T("ab"),ABOUT[S.lang]||T("abt"))}
+const MH=()=>`<h3 style="margin:0 0 8px">${T("t")}</h3><button class="mi" data-m="lng">🌐 ${T("lngl")} <span class="mu">(${T("lg")})</span></button><button class="mi" data-m="bk">💾 ${T("bk")}</button><button class="mi" data-m="rs">📥 ${T("rs")}</button><button class="mi" data-m="lk">🔒 ${T("lock")}</button><button class="mi" data-m="ab">ℹ️ ${T("ab")}</button>`;
+$("mn").onclick=()=>{$("dw").innerHTML=MH();$("dr").hidden=false};
+$("dr").onclick=e=>{if(e.target.id=="dr"){$("dr").hidden=true;return}const b=e.target.closest("[data-m]");if(!b)return;const m=b.dataset.m;
+if(m=="lng"){S.lang=S.lang=="ar"?"en":"ar";sv();render();$("dw").innerHTML=MH();return}
+$("dr").hidden=true;({bk:backup,rs:restoreUI,lk:()=>lockSet(),ab:about})[m]()};
+render();lockUI();if(S.bio&&NA())bioGo();
 </script></body></html>
