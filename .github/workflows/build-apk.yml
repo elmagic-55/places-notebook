@@ -18,11 +18,17 @@ jobs:
       - name: Set up Capacitor
         run: |
           npm init -y
-          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @aparajita/capacitor-biometric-auth
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/filesystem@7 @aparajita/capacitor-biometric-auth
           mkdir -p www && cp index.html www/index.html
           npx cap init "دفتر الأماكن" com.places.notebook --web-dir www
           npx cap add android
           npx cap sync android
+      - name: Use fixed signing key
+        run: |
+          if [ -f debug.keystore ]; then
+            mkdir -p ~/.android
+            cp debug.keystore ~/.android/debug.keystore
+          fi
       - name: Build debug APK
         run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
